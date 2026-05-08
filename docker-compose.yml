@@ -1,0 +1,41 @@
+services:
+  cyber-net-service:
+    build: .
+    container_name: cyber-net-store
+    ports:
+      - "8020:8020"
+      - "5005:5005"
+    environment:
+      JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+    networks:
+      - backend-network
+    depends_on:
+      - cyber-net-db
+
+  cyber-net-db:
+    image: postgres:latest
+    container_name: cyber-net-db
+    environment:
+      POSTGRES_DB: cyber_net_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - cyber_net_postgres_data:/var/lib/postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend-network
+
+networks:
+  backend-network:
+    driver: bridge
+
+
+volumes:
+  cyber_net_postgres_data:
+    name: cyber_net_postgres_data

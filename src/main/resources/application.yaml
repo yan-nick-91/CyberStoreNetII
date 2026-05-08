@@ -1,0 +1,19 @@
+server:
+  port: 8020
+
+spring:
+  application:
+    name: CyberStoreNet
+
+  datasource:
+    url: jdbc:postgresql://cyber-net-db:5432/cyber_net_db
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
